@@ -1,6 +1,17 @@
 services:
   ade_sa_mere:
-    build: .
-    ports:
-      - "9008:7878"
+    build: ./backend/
+    container_name: ade_sa_mere
     restart: unless-stopped
+
+  front:
+    image: nginx:latest
+    volumes:
+      - ./frontend/index.html:/etc/nginx/html/index.html
+      - ./frontend/nginx.conf:/etc/nginx/conf.d/default.conf
+    ports: 
+      - 8080:80
+    container_name: front
+    restart: unless-stopped
+    depends_on:
+      - ade_sa_mere

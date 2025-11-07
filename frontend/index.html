@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+  <head>
+  </head>
+  <body>
+    <div id='calendar' style="max-height: 80vh;"></div>
+
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.5.1/main.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ical.js/1.4.0/ical.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.5.1/main.min.js"></script>
+    // <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.5.1/locales-all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/icalendar@5.5.1/main.global.min.js"></script>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var calendarEl = document.getElementById("calendar");
+
+      var calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: "dayGridMonth",
+        headerToolbar: {
+          left: "prev,next today",
+          center: "title",
+          right: "dayGridMonth,timeGridWeek,timeGridDay",
+        },
+        // plugins: [DayGridPlugin, iCalendarPlugin],
+        events: {
+          url: "http://localhost:8080/ical",
+          // url: "https://www.gov.uk/bank-holidays/england-and-wales.ics",
+          format: "ics",
+        },
+        eventRender: function(info){
+          console.log(info);
+          if (info.event.location){
+            info.el.find(".fc-event-title").append(" - " + info.event.location);
+          }
+        }
+      });
+
+      calendar.render();
+    });
+    </script>
+  </body>
+</html>
